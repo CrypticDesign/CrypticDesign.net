@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   isDeployRelevantPath,
+  netlifyIgnoreDecision,
   shouldIgnoreBuild,
 } from "./netlify-ignore-build.mjs";
 
@@ -54,4 +55,16 @@ test("deploy previews and branch deploys are never filtered", () => {
       context,
     );
   }
+});
+
+test("production builds continue when Netlify has no cached commit to compare", () => {
+  const sha = "501e0862025efcca737b75bbbcf4d578a7dd6e8c";
+  const decision = netlifyIgnoreDecision({
+    CONTEXT: "production",
+    CACHED_COMMIT_REF: sha,
+    COMMIT_REF: sha,
+  });
+
+  assert.equal(decision.ignore, false);
+  assert.match(decision.reason, /no earlier build/);
 });
