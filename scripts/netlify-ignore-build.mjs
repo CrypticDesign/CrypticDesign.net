@@ -74,6 +74,18 @@ export function netlifyIgnoreDecision(environment = process.env) {
     };
   }
 
+  // Without a build cache, Netlify sets CACHED_COMMIT_REF to the commit being
+  // built. The refs then match and hide real changes, so build instead.
+  if (
+    validCommitRef(environment.COMMIT_REF) &&
+    environment.CACHED_COMMIT_REF === environment.COMMIT_REF
+  ) {
+    return {
+      ignore: false,
+      reason: "build required: no earlier build is available for comparison",
+    };
+  }
+
   const changedFiles = changedFilesBetween(
     environment.CACHED_COMMIT_REF,
     environment.COMMIT_REF,
