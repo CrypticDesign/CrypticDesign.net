@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { hasCreatorAccess } from "@/lib/editorial-server";
 
 export const metadata: Metadata = {
   title: "Creator Tools",
@@ -22,7 +23,23 @@ const PATHWAYS = [
   },
 ] as const;
 
-export default function CreatorToolsPage() {
+export default async function CreatorToolsPage() {
+  if (await hasCreatorAccess()) {
+    return (
+      <main className="shell page-stack" data-section-accent="cyan">
+        <header>
+          <div className="signal-rail" />
+          <h1 className="display-title">Creator Tools</h1>
+        </header>
+        <section className="panel grid gap-4 p-6 sm:p-10">
+          <span className="eyebrow">Creator access</span>
+          <h2 className="section-title">Creator Studio</h2>
+          <p className="muted">Write Singularis stories, preview each audience’s view and return to your private drafts.</p>
+          <Link href="/creator-tools/master-control" prefetch={false} className="button home-primary-cta w-fit">Open Creator Studio</Link>
+        </section>
+      </main>
+    );
+  }
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-10 sm:px-6">
       <header className="flex flex-col gap-3">

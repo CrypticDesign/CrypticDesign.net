@@ -134,6 +134,13 @@ async function authorizeOperatorRequest(
 }
 
 
+// Session bootstrap only. Editorial rights are checked per property inside the RPC.
+export async function authorizeEditorialRequest(request: NextRequest) {
+  return authorizeOperatorRequest(
+    request, "account:inspect", request.headers.get(OPERATOR_CSRF_REQUEST_TOKEN_HEADER),
+  );
+}
+
 export async function authorizeOperatorReadRequest(
   request: NextRequest,
   requiredCapability: OperatorCapability = "account:inspect",

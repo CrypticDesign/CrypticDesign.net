@@ -5,6 +5,24 @@
 .professional-navigation { --section-accent-text: #C77DFF; }
 .professional-navigation__bar,
 .account-section-navigation__bar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.my-home-navigation { --section-accent: var(--cry-accent-blue); border-bottom-color: var(--section-accent); }
+/* My Home, Creator Studio and Master Control share the Home button's blue, from the section navigation down. */
+.my-home, [data-editorial="myhome"] {
+  --cyan: var(--cry-accent-blue); --indigo: var(--cry-accent-blue); --violet: var(--cry-accent-blue); --magenta: var(--cry-accent-blue);
+}
+.my-home .home-hero > .personal-space-panel { background: radial-gradient(circle at 72% 42%, rgb(30 144 255 / 13%), transparent 31%), linear-gradient(135deg, #071722, #02060c 70%); }
+.my-home .personal-space-panel__empty { background: linear-gradient(160deg, transparent 45%, rgb(30 144 255 / 5.5%)), repeating-linear-gradient(90deg, transparent 0 55px, rgb(30 144 255 / 5.5%) 56px), repeating-linear-gradient(0deg, transparent 0 55px, rgb(30 144 255 / 5.5%) 56px); }
+.my-home .personal-space-panel__empty::before { border-color: rgb(30 144 255 / 26%); }
+.my-home .personal-space-panel__status { border-color: rgb(30 144 255 / 42%); box-shadow: inset 0 0 36px rgb(30 144 255 / 6%), 0 16px 50px rgb(0 0 0 / 35%); }
+.my-home :is(.my-home-identity__mark, .my-home-boundary-note) { background: rgb(30 144 255 / 8%); }
+.my-home-navigation__bar { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+/* The third row spans the bar, whichever tile owns it. */
+.my-home-navigation .my-home-navigation__bar > .entertainment-navigation__item-drawer:nth-child(2) .entertainment-navigation__item-options { width: 200%; margin-left: -100%; }
+.my-home-navigation .my-home-navigation__bar > .entertainment-navigation__item-drawer:nth-child(2):not(:last-child) .entertainment-navigation__item-options { width: 300%; margin-left: -100%; }
+.my-home-navigation .my-home-navigation__bar > .entertainment-navigation__item-drawer:nth-child(3) .entertainment-navigation__item-options { width: 300%; margin-left: -200%; }
+/* Eight pages must share one row from 780px up. */
+.my-home-navigation .entertainment-navigation__item-options { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+.my-home-navigation .entertainment-navigation__item-options a { padding-inline: 4px; }
 .entertainment-navigation__menu { display: none; }
 .cs-mobile-label { display: none; }
 .site-header .site-menu-toggle { display: none !important; }
@@ -58,6 +76,10 @@
 .arcade-filter-menu[data-theme] > nav { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 240px; overflow-y: auto; }
 .arcade-filter-menu[data-theme] > nav a { min-height: 48px; padding: 8px; font-size: 10px; }
 .arcade-filter-menu[data-theme] > nav a[aria-current="page"] { color: var(--cry-accent-cyan); background: rgb(0 223 255 / 10%); box-shadow: none; }
+.my-home-navigation .arcade-filter-menu[data-theme] > summary strong,
+.my-home-navigation .arcade-filter-menu[data-theme] > summary::after { color: var(--section-accent); }
+.my-home-navigation .arcade-filter-menu[data-theme][open] > summary { background: color-mix(in srgb, var(--section-accent) 6%, transparent); }
+.my-home-navigation .arcade-filter-menu[data-theme] > nav a[aria-current="page"] { color: var(--section-accent); background: color-mix(in srgb, var(--section-accent) 10%, transparent); }
 
 /* Singularis navigation is navigation, not a grid of primary action buttons. */
 .sin-cgs__nav-menu > nav > button {

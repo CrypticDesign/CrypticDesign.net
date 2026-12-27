@@ -1,5 +1,9 @@
 export type PrimaryNavigationHref = "/" | "/entertainment" | "/community" | "/professional";
 
+/** Pages that belong to My Home but keep their existing addresses. */
+export const CREATOR_STUDIO_PATH = "/creator-tools/master-control";
+export const MASTER_CONTROL_PATH = "/internal/account-administration/master-control";
+
 const ENTERTAINMENT_PREFIXES = [
   "/entertainment",
   "/audio",
@@ -16,7 +20,7 @@ export function isPrimaryNavigationActive(
   pathname: string,
   href: PrimaryNavigationHref,
 ): boolean {
-  if (href === "/") return pathname === "/";
+  if (href === "/") return ["/", CREATOR_STUDIO_PATH, MASTER_CONTROL_PATH].includes(pathname);
   if (href === "/entertainment") {
     return ENTERTAINMENT_PREFIXES.some(
       (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
@@ -37,7 +41,8 @@ export function shouldShowTopBreadcrumb(pathname: string): boolean {
 
 /** Route identity for the compact header, independent of content-section accents. */
 export function getPrimaryNavigationIdentity(pathname: string, authenticated = false) {
-  if (pathname === "/") return { label: authenticated ? "My Home" : "Home", tone: authenticated ? "indigo" : "blue" };
+  if (pathname === "/") return { label: authenticated ? "My Home" : "Home", tone: "blue" };
+  if (pathname === CREATOR_STUDIO_PATH || pathname === MASTER_CONTROL_PATH) return { label: "My Home", tone: "blue" };
   if (isPrimaryNavigationActive(pathname, "/entertainment")) return { label: "Play", tone: "cyan" };
   if (isPrimaryNavigationActive(pathname, "/community")) return { label: "Community", tone: "indigo" };
   if (isPrimaryNavigationActive(pathname, "/professional")) return { label: "Professional", tone: "violet" };

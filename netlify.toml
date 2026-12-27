@@ -3,3 +3,8 @@
   # skip production builds when a merge only changes documentation, evidence,
   # tests, or repository operations.
   ignore = "node ./scripts/netlify-ignore-build.mjs"
+
+[build.environment]
+  # Public addresses only. The keys never go here.
+  NEXT_PUBLIC_MEDIA_PRIMARY_URL = "https://cdn.crypticdesignmedia.com"
+  NEXT_PUBLIC_MEDIA_BACKUP_URL = "https://cryptic-design-media-backup.s3.us-east-005.backblazeb2.com"

@@ -4,6 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import ReleaseCard from "@/components/ReleaseCard";
+import EditorialArticle from "@/components/EditorialArticle";
+import { delivery } from "@/lib/editorial-server";
+import { articlePath, leadMedia, mediaInfo } from "@/lib/editorial";
+import { publicFile, publicPoster } from "@/lib/video";
+import { siteStory } from "@/lib/site-stories";
 import SaveButton from "@/components/SaveButton";
 import { getProduct } from "@/lib/products";
 import { resolveEntitlements } from "@/lib/membership";
@@ -17,7 +22,21 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const release = getRelease(slug);
-  if (!release) return {};
+  if (!release) {
+    const [local]=await delivery(null,slug);
+    const shipped=local?undefined:await siteStory(slug);
+    const article=local??shipped;
+    if(!article) return {};
+    const url=articlePath(slug);
+    const image=article.sections.find(s=>s.audience==="public")?.media.find(m=>mediaInfo(m.id)?.kind==="image");
+    const src=image?("src" in image&&typeof image.src==="string"?image.src:"file" in image&&typeof image.file==="string"?publicFile(image.file):mediaInfo(image.id)?.src):publicPoster(leadMedia(article.sections)?.id);
+    return {
+      title:article.seoTitle||article.title,description:article.seoDescription||article.summary,
+      alternates:{canonical:url},robots:shipped?{index:true,follow:true}:{index:false,follow:false,nocache:true},
+      ...socialMetadata({title:article.socialTitle||article.title,description:article.socialDescription||article.summary,
+        image:src||"/share.png",type:"article",url,publishedTime:article.publishedAt}),
+    };
+  }
   const url = `/releases/${release.slug}`;
   return {
     title: release.title,
@@ -36,7 +55,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ReleasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const release = getRelease(slug);
-  if (!release) notFound();
+  if (!release) {
+    const [local]=await delivery(null,slug);
+    const article=local??await siteStory(slug);
+    if(!article) notFound();
+    return <main className="shell page-stack"><EditorialArticle article={article} detail/></main>;
+  }
 
   const cookieStore = await cookies();
   const memberId = membershipSandboxEnabled()

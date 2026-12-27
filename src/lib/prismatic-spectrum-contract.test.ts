@@ -55,7 +55,8 @@ test("the vivid nonsemantic spectrum is centralized and keeps status hues semant
 
 test("major page sections use explicit governed accents", () => {
   assertAccentOrder(publicHome, ["blue", "cyan", "indigo", "violet", "magenta"]);
-  assertAccentOrder(myHome, ["indigo", "violet", "magenta", "blue", "cyan", "indigo", "indigo"]);
+  // Robert, 2026-12-25: My Home follows the Home button's blue from its section navigation down.
+  assertAccentOrder(myHome, ["blue", "blue", "blue", "blue", "blue", "blue", "blue"]);
   assertAccentOrder(entertainment, ["cyan", "indigo", "violet", "magenta"]);
   // CRY-502/503 removes duplicate discovery and the empty activity module.
   assertAccentOrder(community, ["indigo", "indigo", "magenta", "indigo", "blue"]);

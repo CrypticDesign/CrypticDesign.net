@@ -19,6 +19,7 @@ const MEMBER_AUTH_PAGE_PATHS = new Set([
   "/account/settings",
   "/account/sign-in",
   "/account/subscription",
+  "/creator-tools/master-control",
   "/library",
 ]);
 
@@ -60,6 +61,7 @@ export function isMemberAuthPagePath(pathname: string): boolean {
 
 export function isMemberAuthApiPath(pathname: string): boolean {
   return isPathOrChild(pathname, "/api/admission")
+    || isPathOrChild(pathname, "/api/creator/editorial")
     || isPathOrChild(pathname, "/api/internal/admission")
     || isPathOrChild(pathname, "/api/membership")
     || isPathOrChild(pathname, "/api/characters");

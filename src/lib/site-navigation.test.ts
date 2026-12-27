@@ -21,8 +21,9 @@ test("compact header identifies routes independently of content accents", () => 
     ["/account/sign-in", "Account", "blue"],
     ["/library", "Account", "blue"],
     ["/community-other", "Menu", "blue"],
+    ["/creator-tools/master-control", "My Home", "blue"],
   ]) assert.deepEqual(getPrimaryNavigationIdentity(path), { label, tone });
-  assert.deepEqual(getPrimaryNavigationIdentity("/", true), { label: "My Home", tone: "indigo" });
+  assert.deepEqual(getPrimaryNavigationIdentity("/", true), { label: "My Home", tone: "blue" });
   assert.deepEqual(getPrimaryNavigationIdentity("/entertainment", true), { label: "Play", tone: "cyan" });
 });
 
@@ -90,4 +91,18 @@ test("suppresses the redundant top breadcrumb on franchise roots", () => {
 test("isolates development manifests from production builds", async () => {
   const config = await readFile(new URL("../../next.config.ts", import.meta.url), "utf8");
   assert.match(config, /distDir: process\.env\.NODE_ENV === "development" \? "\.next-dev" : "\.next"/);
+});
+
+test("places Creator Studio under My Home without a new top-level route", async () => {
+  const path = "/creator-tools/master-control";
+  assert.equal(isPrimaryNavigationActive(path, "/"), true);
+  assert.equal(isPrimaryNavigationActive("/creator-tools", "/"), false);
+  assert.equal(isPrimaryNavigationActive("/creator-tools/request", "/"), false);
+  const navigation = await readFile(new URL("../components/MyHomeNavigation.tsx", import.meta.url), "utf8");
+  assert.match(navigation, /entertainment-navigation my-home-navigation/);
+  assert.match(navigation, /<ResponsiveSectionNavigation\s+label="My Home"/);
+  assert.match(navigation, /entertainment-navigation__icon/);
+  assert.match(navigation, /entertainment-navigation__copy/);
+  const breadcrumbs = await readFile(new URL("../components/SubNavBreadcrumbs.tsx", import.meta.url), "utf8");
+  assert.match(breadcrumbs, /pathname === "\/creator-tools\/master-control"\) return null/);
 });

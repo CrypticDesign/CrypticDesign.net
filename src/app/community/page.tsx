@@ -1,3 +1,4 @@
+import EditorialPlacement from "@/components/EditorialPlacement";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CommunityAvailabilityPanel from "@/components/CommunityAvailabilityPanel";
@@ -52,6 +53,7 @@ export default async function CommunityPage() {
         {authenticated ? <section className="community-explore__continue explore-portal__continuum explore-portal__continuum--cta" data-section-accent="indigo" aria-labelledby="continue-participating-title"><div><span className="kicker">Continue Participating</span><h2 id="continue-participating-title">Return to your personal space.</h2><p>Open your My Home, saved releases, or account settings.</p></div><nav className="hero-actions explore-portal__continuum-actions" aria-label="Authenticated participation shortcuts"><Link href="/" className="button home-primary-cta">My Home</Link><Link href="/library" className="button secondary">My Library</Link><Link href="/account" className="button secondary">Account</Link></nav></section> : null}
         <section className="community-portal__code" data-section-accent="blue" aria-labelledby="community-code-title"><div><span className="kicker">Our community. Our code.</span><h2 id="community-code-title">Participation with clear boundaries.</h2></div><ul><li><strong>Be respectful</strong><span>Treat people and their work with care.</span></li><li><strong>Be inclusive</strong><span>Design for welcome, access, and belonging.</span></li><li><strong>Be creative</strong><span>Share ideas without taking ownership.</span></li><li><strong>Protect the space</strong><span>Safety and privacy outrank engagement.</span></li></ul></section>
       </div>
+      <EditorialPlacement destination="community"/>
     </main>
   );
 }

@@ -70,7 +70,7 @@ function CharacterSummary({ state }: { state: CharacterState }) {
   );
 }
 
-export default function AccountOverview({ identity }: { identity: ServerAccountIdentity }) {
+export default function AccountOverview({ identity, creatorAccess = false }: { identity: ServerAccountIdentity; creatorAccess?: boolean }) {
   const [characterState, setCharacterState] = useState<CharacterState>({ status: "loading" });
 
   useEffect(() => {
@@ -108,7 +108,7 @@ export default function AccountOverview({ identity }: { identity: ServerAccountI
           <dl className="account-control-header__status" aria-label="Account summary">
             <div><dt>Account</dt><dd data-state="open">Active</dd></div>
             <div><dt>Email</dt><dd data-state={identity.emailVerified ? "open" : "attention"}>{identity.emailVerified === null ? "Local test" : identity.emailVerified ? "Verified" : "Verification needed"}</dd></div>
-            <div><dt>Access</dt><dd>Site account</dd></div>
+            <div><dt>Access</dt><dd>{creatorAccess ? "Creator" : "Site account"}</dd></div>
           </dl>
         </div>
       </header>
@@ -121,7 +121,7 @@ export default function AccountOverview({ identity }: { identity: ServerAccountI
           <div><dt>Display name</dt><dd>{identity.displayName ?? "Not set"}</dd></div>
           <div><dt>Email</dt><dd>{identity.email ?? "Local test account — no email"}</dd></div>
           <div><dt>Account status</dt><dd><span className="account-status-label" data-state="open">Active</span></dd></div>
-          <div><dt>Membership / access</dt><dd>Site account</dd></div>
+          <div><dt>Membership / access</dt><dd>{creatorAccess ? "Creator" : "Site account"}</dd></div>
           <div><dt>Joined</dt><dd>{formatDate(identity.joinedAt)}</dd></div>
           <div><dt>Age-policy state</dt><dd>Not displayed</dd></div>
         </dl>
@@ -139,9 +139,10 @@ export default function AccountOverview({ identity }: { identity: ServerAccountI
             <div><dt>Membership</dt><dd>No separate membership state is available</dd></div>
             <div><dt>Paid subscription</dt><dd>Not available</dd></div>
             <div><dt>Email subscription</dt><dd>Not reported by account services</dd></div>
-            <div><dt>Entitlements</dt><dd>Authenticated account features</dd></div>
+            <div><dt>Entitlements</dt><dd>{creatorAccess ? "Creator Studio" : "Authenticated account features"}</dd></div>
           </dl>
           <Link href="/account/subscription" className="button secondary">View access details</Link>
+          {creatorAccess && <Link href="/creator-tools/master-control" prefetch={false} className="button">Open Creator Studio</Link>}
         </section>
 
         <section id="privacy" className="account-control-section" aria-labelledby="privacy-title">

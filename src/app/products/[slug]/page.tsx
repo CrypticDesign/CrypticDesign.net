@@ -13,6 +13,7 @@ import { getProduct } from "@/lib/products";
 import { publicReleases } from "@/lib/releases";
 import { resolvePageExperienceAuthorization } from "@/lib/server-experience-access";
 import { SINGULARIS_EXPERIENCE_ID } from "@/lib/singularis-experience-persistence";
+import EditorialPlacement from "@/components/EditorialPlacement";
 import { socialMetadata } from "@/lib/social-metadata";
 
 export const dynamic = "force-dynamic";
@@ -173,6 +174,8 @@ export default async function ProductHome({
             authenticated={experienceAuthorization?.authenticated ?? false}
           />
         )}
+        <EditorialPlacement destination="singularis.arcade"/>
+        <EditorialPlacement destination="singularis.communications"/>
         {transmissions.length > 0 && (
           <div className="shell singularis-page__releases">
             <span className="kicker">From the Singularis universe</span>

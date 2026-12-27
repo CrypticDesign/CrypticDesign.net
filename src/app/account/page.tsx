@@ -5,6 +5,7 @@ import AccountEcosystemStatus from "@/components/AccountEcosystemStatus";
 import AccountOverview from "@/components/AccountOverview";
 import { accountAdmissionMode } from "@/lib/account-admission";
 import { getInitialAccountIdentity } from "@/lib/server-account-state";
+import { hasCreatorAccess } from "@/lib/editorial-server";
 
 export const metadata: Metadata = {
   title: "Account",
@@ -74,5 +75,5 @@ export default async function AccountHub() {
     );
   }
 
-  return <AccountOverview identity={identity} />;
+  return <AccountOverview identity={identity} creatorAccess={await hasCreatorAccess()} />;
 }

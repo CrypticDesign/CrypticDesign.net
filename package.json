@@ -26,6 +26,7 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
     "@supabase/supabase-js": "^2.110.7",
+    "hls.js": "^1.7.5",
     "next": "^15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
