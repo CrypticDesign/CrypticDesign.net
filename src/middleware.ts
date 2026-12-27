@@ -7,6 +7,7 @@ import {
   OPERATOR_CSRF_REQUEST_TOKEN_HEADER,
   validOperatorCsrfToken,
 } from "@/lib/account-administration-operator-origin";
+import { MASTER_CONTROL_PATH } from "@/lib/site-navigation";
 import { indexingDirectiveForRequest } from "@/lib/indexing-policy";
 import {
   isMemberAuthApiPath,
@@ -47,6 +48,21 @@ export function middleware(request: NextRequest) {
       : crypto.randomUUID().replaceAll("-", "");
     const requestHeaders = new Headers(request.headers);
     const securityHeaders = operatorSecurityHeaders(nonce, environment);
+    // Following the link from the reader site is cross-site, so the browser withholds the strict
+    // operator cookies. Reload once from this address instead of replacing the CSRF token, which
+    // would lock Master Control in any tab that is already open. The cookies stay strict.
+    if (
+      request.method === "GET" &&
+      pathname === MASTER_CONTROL_PATH &&
+      !existingCsrfToken &&
+      request.headers.get("sec-fetch-site") === "cross-site" &&
+      request.headers.get("sec-fetch-mode") === "navigate"
+    ) {
+      return new NextResponse(
+        `<!doctype html><html lang="en"><title>Master Control</title><meta http-equiv="refresh" content="0;url=${MASTER_CONTROL_PATH}"></html>`,
+        { headers: { ...securityHeaders, "Content-Type": "text/html; charset=utf-8" } },
+      );
+    }
     requestHeaders.set("x-cry-operator-nonce", nonce);
     requestHeaders.set("x-cry-operator-surface", "1");
     requestHeaders.set(OPERATOR_CSRF_REQUEST_TOKEN_HEADER, csrfToken);
@@ -93,6 +109,6 @@ export const config = {
   // middleware prevents an Edge Function invocation for every image/audio
   // request while preserving middleware coverage for pages and APIs.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|audio/|brand/|images/|share/|share\\.png|share-placeholder\\.svg).*)",
+    "/((?!_next/static|_next/image|favicon.ico|audio/|brand/|images/|share/|stories/|share\\.png|share-placeholder\\.svg).*)",
   ],
 };

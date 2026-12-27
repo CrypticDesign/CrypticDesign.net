@@ -127,7 +127,7 @@ test("signed-out Account is a benefits and live availability overview", async ()
   assert.match(accountPage, /if \(!identity\.authenticated\)/);
   assert.match(accountPage, /What an account gives you/);
   assert.match(accountPage, /account-hero account-hero--full-bleed account-hero--signup/);
-  assert.match(accountPage, /<AccountOverview identity=\{identity\} \/>/);
+  assert.match(accountPage, /<AccountOverview identity=\{identity\} creatorAccess=\{await hasCreatorAccess\(\)\} \/>/);
   assert.doesNotMatch(accountPage, /account-hero account-hero--full-bleed account-hero--hub/);
   assert.match(accountPage, /<AccountEcosystemStatus admissionMode=\{admissionMode\}/);
   assert.match(accountPage, /Already have an account\? Sign in/);

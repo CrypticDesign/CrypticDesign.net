@@ -40,7 +40,7 @@ export default function AnalyticsProvider({ children }: { children: ReactNode })
   const [hydrated, setHydrated] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const lastTrackedPath = useRef<string | null>(null);
-  const eligible = hydrated && isAnalyticsEnvironmentAuthorized({
+  const eligible = hydrated && pathname !== "/creator-tools/master-control" && isAnalyticsEnvironmentAuthorized({
     measurementId: configuredMeasurementId,
     environment: process.env.NODE_ENV,
     hostname: window.location.hostname,

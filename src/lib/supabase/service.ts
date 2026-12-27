@@ -11,11 +11,12 @@ export function admissionBackendConfigured(): boolean {
   );
 }
 
-export function createServiceRoleSupabaseClient() {
+export function createServiceRoleSupabaseClient(requestFetch?: typeof fetch) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!url || !key) throw new Error("Supabase service access is not configured");
   return createClient(url, key, {
+    ...(requestFetch && { global: { fetch: requestFetch } }),
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
   });
 }

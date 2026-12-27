@@ -14,6 +14,7 @@ export const ROBOTS_DISALLOW_PATHS = [
   "/account/subscription",
   "/api/",
   "/auth/",
+  "/creator-tools/master-control",
   "/library",
 ] as const;
 

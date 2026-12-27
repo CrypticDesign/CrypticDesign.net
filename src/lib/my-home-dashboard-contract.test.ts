@@ -19,7 +19,7 @@ test("My Home uses governed account, Character, and Library boundaries", () => {
 
 test("public Home and authenticated My Home are separate server-selected surfaces", () => {
   assert.match(homePage, /getInitialAccountAuthenticated/);
-  assert.match(homePage, /authenticated[\s\S]*<MyHomeDashboard initialAuthenticated \/>[\s\S]*<PublicHome accountAdmissionMode=/);
+  assert.match(homePage, /authenticated[\s\S]*<MyHomeDashboard initialAuthenticated creatorAccess=\{await hasCreatorAccess\(\)\} \/>[\s\S]*<PublicHome accountAdmissionMode=/);
   assert.match(publicHome, /An independent entertainment universe/);
   assert.match(publicHome, /Explore What&apos;s Here/);
   assert.match(publicHome, /Enter Community/);

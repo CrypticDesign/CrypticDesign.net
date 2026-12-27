@@ -214,6 +214,17 @@ export function PlayerProvider({
     };
   }, [track]);
 
+  // Music steps aside when a video starts.
+  useEffect(() => {
+    const yieldToVideo = () => {
+      if (!playingRef.current) return;
+      setPlaying(false);
+      setPlaybackStatus("paused");
+    };
+    window.addEventListener("cryptic:video-play", yieldToVideo);
+    return () => window.removeEventListener("cryptic:video-play", yieldToVideo);
+  }, []);
+
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) audio.volume = muted ? 0 : volume;

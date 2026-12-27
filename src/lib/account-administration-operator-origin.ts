@@ -93,7 +93,8 @@ export function operatorContentSecurityPolicy(nonce: string, environment: Runtim
     "frame-ancestors 'none'",
     "frame-src 'none'",
     "worker-src 'none'",
-    "media-src 'none'",
+    // Studio videos are read through the operator API and played from memory. No outside address can play here.
+    "media-src blob:",
     "manifest-src 'none'",
     "form-action 'self'",
     `script-src 'nonce-${nonce}' 'strict-dynamic'${developmentScript}`,

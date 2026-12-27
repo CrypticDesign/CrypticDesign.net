@@ -1,0 +1,197 @@
+.article,
+.card {
+  container-type: inline-size;
+  max-width: 100%;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.article {
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+}
+
+.card {
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.lead {
+  margin-bottom: 1rem;
+  background: #000;
+}
+.lead img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card[data-featured="true"] {
+  border-inline-start: 3px solid var(--cyan);
+}
+
+.article :is(h1, h2, h3),
+.card h3 {
+  margin: 0;
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+}
+
+.article header :is(h1, h2) {
+  font-size: clamp(1.9rem, 7cqi, 3.1rem);
+}
+.card h3 {
+  font-size: clamp(1.25rem, 6cqi, 1.6rem);
+}
+.section :is(h2, h3) {
+  margin-top: 1.2rem;
+  font-size: clamp(1.3rem, 4cqi, 1.65rem);
+}
+
+.article header,
+.card header,
+.section,
+.related {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.context {
+  color: var(--cyan);
+  font:
+    700 0.7rem/1.6 "IBM Plex Sans",
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.subtitle {
+  color: #c5d3de;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+.byline,
+.access,
+.section figcaption {
+  color: #a7b9c9;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.summary {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #d7e1ec;
+}
+.card .summary {
+  font-size: 0.925rem;
+}
+.article .summary {
+  margin-top: 0.65rem;
+  font-size: 1.125rem;
+}
+.access {
+  margin-top: 1rem;
+}
+
+.section,
+.related {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.75;
+  gap: 1rem;
+}
+
+.section > :first-child {
+  margin-top: 0;
+}
+.section ul {
+  list-style: disc;
+  padding-inline-start: 1.5rem;
+}
+.section blockquote {
+  border-inline-start: 3px solid var(--cyan);
+  padding-inline-start: 1.25rem;
+  font-size: 1.1rem;
+}
+.section figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-block: 0.75rem;
+}
+.section :is(img, audio, video) {
+  width: 100%;
+}
+.section :is(img, video) {
+  object-fit: contain;
+  max-height: 75vh;
+}
+.section audio {
+  min-width: 0;
+}
+.section details summary {
+  cursor: pointer;
+  color: var(--cyan);
+}
+.section details p {
+  white-space: pre-line;
+}
+
+.article a,
+.article .inactive,
+.card a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--cyan);
+}
+
+.article a:focus-visible,
+.card a:focus-visible,
+.section summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+@container (max-width: 420px) {
+  .article .summary {
+    font-size: 1rem;
+  }
+  .card header {
+    gap: 0.45rem;
+  }
+  .section {
+    line-height: 1.6;
+  }
+}
+
+@media (min-width: 720px) {
+  /* Page listings are wide. The preview column in Master Control is not. */
+  .card[data-lead="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+  :global(.shell) > .card[data-lead="true"] {
+    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  :global(.shell) > .card .lead {
+    margin: 0;
+  }
+}

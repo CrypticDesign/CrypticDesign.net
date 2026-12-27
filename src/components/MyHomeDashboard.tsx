@@ -56,7 +56,7 @@ function formatActivityDate(value: string): string {
   return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date);
 }
 
-export default function MyHomeDashboard({ initialAuthenticated = true, accountAdmissionMode = "closed" }: { initialAuthenticated?: boolean; accountAdmissionMode?: AccountAdmissionMode }) {
+export default function MyHomeDashboard({ initialAuthenticated = true, accountAdmissionMode = "closed", creatorAccess = false }: { initialAuthenticated?: boolean; accountAdmissionMode?: AccountAdmissionMode; creatorAccess?: boolean }) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [sessionLoaded, setSessionLoaded] = useState(initialAuthenticated);
   const [dashboard, setDashboard] = useState<DashboardState>(EMPTY_DASHBOARD_STATE);
@@ -132,7 +132,7 @@ export default function MyHomeDashboard({ initialAuthenticated = true, accountAd
 
   return (
     <main className="my-home">
-      <section className="visual-hero home-hero" data-section-accent="indigo" aria-labelledby="my-home-title">
+      <section className="visual-hero home-hero" data-section-accent="blue" aria-labelledby="my-home-title">
         <PersonalSpacePanel
           status={authenticated && character ? "ready" : "unavailable"}
           character={authenticated && character ? { label: character.name, recipe: character.avatarRecipe } : null}
@@ -153,6 +153,7 @@ export default function MyHomeDashboard({ initialAuthenticated = true, accountAd
                     {character ? "View Character" : "Create Character"}
                   </Link>
                   <Link href="/library" className="button secondary">Open My Library</Link>
+                  {creatorAccess && <Link href="/creator-tools/master-control" prefetch={false} className="button home-secondary-cta">Open Creator Studio</Link>}
                 </>
               ) : (
                 <>
@@ -172,7 +173,7 @@ export default function MyHomeDashboard({ initialAuthenticated = true, accountAd
 
       {authenticated ? (
         <div className="shell my-home-stack">
-          <section className="my-home-priority-grid" data-section-accent="violet" aria-label="Identity and next actions">
+          <section className="my-home-priority-grid" data-section-accent="blue" aria-label="Identity and next actions">
             <article className="my-home-module my-home-identity" aria-labelledby="identity-summary-title">
               <span className="kicker">Persistent identity</span>
               {character ? (
@@ -199,7 +200,7 @@ export default function MyHomeDashboard({ initialAuthenticated = true, accountAd
             <MissionControlSummary mission={null} />
           </section>
 
-          <section data-section-accent="magenta" aria-labelledby="continue-title">
+          <section data-section-accent="blue" aria-labelledby="continue-title">
             <div className="section-heading"><div><span className="kicker">Continue</span><h2 id="continue-title" className="section-title">Pick up what matters.</h2></div><p>Until cross-device history is available, this uses releases saved to My Library on this device.</p></div>
             {savedReleases.length ? (
               <div className="my-home-continue-grid">
@@ -233,7 +234,7 @@ export default function MyHomeDashboard({ initialAuthenticated = true, accountAd
             </article>
           </section>
 
-          <section className="my-home-detail-grid" data-section-accent="cyan" aria-label="Collections and participation">
+          <section className="my-home-detail-grid" data-section-accent="blue" aria-label="Collections and participation">
             <article className="my-home-module" aria-labelledby="collection-summary-title">
               <span className="kicker">Achievements and collections</span>
               <h2 id="collection-summary-title">What you have discovered</h2>
@@ -249,7 +250,7 @@ export default function MyHomeDashboard({ initialAuthenticated = true, accountAd
             </article>
           </section>
 
-          <section data-section-accent="indigo" aria-labelledby="account-utilities-title">
+          <section data-section-accent="blue" aria-labelledby="account-utilities-title">
             <div className="section-heading"><div><span className="kicker">Account utilities</span><h2 id="account-utilities-title" className="section-title">Manage the practical details.</h2></div><p>Routine account tasks stay in conventional, accessible web interfaces.</p></div>
             <nav className="my-home-utility-grid" aria-label="Account utilities">
               <Link href="/account"><strong>Profile and account</strong><span>Overview, session, and sign out</span></Link>
@@ -261,7 +262,7 @@ export default function MyHomeDashboard({ initialAuthenticated = true, accountAd
           </section>
         </div>
       ) : sessionLoaded ? (
-        <section className="shell my-home-signed-out" data-section-accent="indigo" aria-labelledby="signed-out-title">
+        <section className="shell my-home-signed-out" data-section-accent="blue" aria-labelledby="signed-out-title">
           <span className="kicker">Private by default</span>
           <h2 id="signed-out-title" className="section-title">Sign in to see personal state.</h2>
           <p>Public browsing remains available without an account. My Home only requests private Character and account data after an authenticated session is confirmed.</p>

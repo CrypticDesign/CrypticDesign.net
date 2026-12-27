@@ -7,6 +7,13 @@ plays real files. It needs a storage answer before the catalog grows past a
 handful of preview tracks. This brief was reconciled with the four-file preview
 catalog on 2026-10-17; its storage recommendation remains unapproved.
 
+## Decision — 2026-12-25
+
+Robert approved Cloudflare R2 as the main media store, with a full second copy at
+Backblaze B2 and our own video player. YouTube and Cloudflare Stream are not used
+to host video. Accounts, billing, DNS and deployment still need his approval. See
+"Media storage and studio video" in `docs/Master-Control.md`.
+
 ## Incident update — 2026-10-20
 
 Netlify recorded 42.89 GB of web bandwidth and charged 857.7 of the current

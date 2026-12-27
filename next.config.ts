@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  ...(process.env.NODE_ENV === "development" && process.env.EDITORIAL_LOCAL_ENABLED === "true"
+    ? { experimental: { serverComponentsHmrCache: false }, devIndicators: false }
+    : {}),
   outputFileTracingIncludes: {
     "/games/singularis/[...assetPath]": [
       "./protected-experiences/singularis/**/*",
