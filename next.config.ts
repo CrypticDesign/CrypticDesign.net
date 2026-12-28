@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   // Keep the live Turbopack preview isolated from `next build`; sharing
   // `.next` lets a production build delete development manifests mid-session.
-  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
+  distDir: process.env.NODE_ENV === "development" ? process.env.NEXT_DEV_DIST || ".next-dev" : ".next",
   async redirects() {
     // Legacy /personal routes: Home itself is now the entertainment hub
     // (audience-first correction, 2026-07-10; tracked on CRY-255).

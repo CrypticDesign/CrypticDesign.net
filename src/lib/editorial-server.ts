@@ -13,6 +13,7 @@ import { createServiceRoleSupabaseClient } from "./supabase/service";
 import { creatorStudioEnabled } from "./creator-studio";
 import { operatorBffConfigured } from "./account-administration-operator-bff";
 import { videoAvailable } from "./video-prep";
+import { editorialProjectAllowed } from "./editorial-project";
 import {
   ASSETS,
   mediaInfo,
@@ -26,20 +27,14 @@ import {
   type Document,
 } from "./editorial";
 
-// The operator boundary is still local-only. Never point local commands at a hosted project.
+// The operator tools never run in production. On the studio computer they use a local database or one named project.
 export function editorialEnabled() {
-  if (
-    process.env.NODE_ENV === "production" ||
-    process.env.EDITORIAL_LOCAL_ENABLED !== "true" ||
-    !operatorBffConfigured()
-  )
-    return false;
-  try {
-    const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!);
-    return url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname);
-  } catch {
-    return false;
-  }
+  return (
+    process.env.NODE_ENV !== "production" &&
+    process.env.EDITORIAL_LOCAL_ENABLED === "true" &&
+    operatorBffConfigured() &&
+    editorialProjectAllowed(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.EDITORIAL_HOSTED_PROJECT)
+  );
 }
 
 const captures: Record<string, string> = {
