@@ -254,6 +254,25 @@
   outline: 2px solid var(--section-accent);
   outline-offset: 2px;
 }
+.stepUpSetup {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.stepUpSetup img {
+  padding: var(--space-3);
+  background: #fff;
+}
+.stepUpSetup summary {
+  min-height: var(--target-min);
+  align-content: center;
+  cursor: pointer;
+}
+.stepUpSetup code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 .stepUpForm p {
   grid-column: 1 / -1;
   min-height: 1.5em;

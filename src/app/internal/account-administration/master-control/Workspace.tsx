@@ -437,11 +437,12 @@ function RevisionLog({
 
 const address = (section: Section) => "#" + section.toLowerCase().replace(/ /g, "-");
 
-export default function Workspace({ csrfToken, login, siteOrigin, creatorStudio }: {
+export default function Workspace({ csrfToken, login, siteOrigin, creatorStudio, online }: {
   csrfToken: string;
   login: ReactNode;
   siteOrigin: string;
   creatorStudio: boolean;
+  online: boolean;
 }) {
   const [library, setLibrary] = useState<Library>();
   const [selection, setSelection] = useState<Selection>();
@@ -756,7 +757,7 @@ export default function Workspace({ csrfToken, login, siteOrigin, creatorStudio 
               {title}
             </h1>
             <p className={s.environment}>
-              <strong>Local test</strong>
+              <strong>{online ? "Online database" : "Local test"}</strong>
               {expires && <> · Session ends {new Date(expires).toLocaleTimeString()}</>}
             </p>
           </div>

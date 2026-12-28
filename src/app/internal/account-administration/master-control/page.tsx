@@ -26,7 +26,7 @@ export default async function MasterControl() {
   return (
     <div data-section-accent="blue">
       <OperatorSiteHeader siteOrigin={siteOrigin} />
-      <Workspace siteOrigin={siteOrigin} creatorStudio={creatorStudioEnabled()} csrfToken={token} login={<SignIn csrfToken={token} />} />
+      <Workspace siteOrigin={siteOrigin} creatorStudio={creatorStudioEnabled()} online={process.env.NEXT_PUBLIC_SUPABASE_URL?.startsWith("https:") === true} csrfToken={token} login={<SignIn csrfToken={token} />} />
     </div>
   );
 }

@@ -90,7 +90,7 @@ test("suppresses the redundant top breadcrumb on franchise roots", () => {
 
 test("isolates development manifests from production builds", async () => {
   const config = await readFile(new URL("../../next.config.ts", import.meta.url), "utf8");
-  assert.match(config, /distDir: process\.env\.NODE_ENV === "development" \? "\.next-dev" : "\.next"/);
+  assert.match(config, /distDir: process\.env\.NODE_ENV === "development" \? process\.env\.NEXT_DEV_DIST \|\| "\.next-dev" : "\.next"/);
 });
 
 test("places Creator Studio under My Home without a new top-level route", async () => {
