@@ -1,9 +1,12 @@
 import { cache } from "react";
 import { slugPattern, type Article, type Media } from "./editorial.ts";
 
+/** One copy of a picture, and how many pixels wide it is. */
+export type PictureSize = { file: string; width: number };
+
 /** A public story on the live site. Written by Releases in Master Control, never by hand. */
 export type SiteStory = Omit<Article, "sections"> & {
-  sections: { audience: string; blocks: Article["sections"][number]["blocks"]; media: (Media & { src?: string; file?: string })[] }[];
+  sections: { audience: string; blocks: Article["sections"][number]["blocks"]; media: (Media & { src?: string; file?: string; sizes?: PictureSize[] })[] }[];
   destinations: string[];
   revision: number;
   publishedAt: string;

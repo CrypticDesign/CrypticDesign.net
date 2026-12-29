@@ -246,3 +246,7 @@
   position: static;
   max-height: none;
 }
+/* The card and the article share the article's reading width, so their edges line up. */
+.editor[data-wide="true"] .frame:not([data-mobile="true"]) {
+  width: min(100%, clamp(70rem, 72vw, 82rem));
+}
