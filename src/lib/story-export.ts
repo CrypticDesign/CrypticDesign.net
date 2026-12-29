@@ -4,7 +4,7 @@ import { videoAvailable } from "./video-prep.ts";
 import { originalFile, publicImage, type StoredFile } from "./creator-files.ts";
 import { fileExtension } from "./creator-library.ts";
 import { AUDIENCES, blocks, mediaInfo, project, publishable, slugPattern, type Document } from "./editorial.ts";
-import { STORY_LIST, type SiteStory } from "./site-stories.ts";
+import { STORY_LIST, type PictureSize, type SiteStory } from "./site-stories.ts";
 
 const JSON_TYPE = "application/json";
 /** Story files are kept by browsers for an hour, so a removed picture doesn't linger for a year. */
@@ -33,6 +33,17 @@ function exclusive<T>(work: () => Promise<T>) {
   const next = queue.then(work, work);
   queue = next.catch(() => {});
   return next;
+}
+
+/** Copies for smaller screens, so a phone doesn't download the desktop picture. Moving pictures keep one size. */
+async function smallerCopies(picture: Uint8Array) {
+  const { default: sharp } = await import("sharp");
+  const { width = 0, pages = 1 } = await sharp(picture).metadata();
+  if (pages > 1) return { width: 0, copies: [] };
+  const copies = [];
+  for (const size of [640, 960, 1280])
+    if (size < width) copies.push({ width: size, data: new Uint8Array(await sharp(picture).resize({ width: size }).webp({ quality: 86 }).toBuffer()) });
+  return { width, copies };
 }
 
 export async function exportedStories() {
@@ -113,7 +124,13 @@ export function exportStory(
         const name = createHash("sha256").update(data).digest("hex").slice(0, 32);
         const key = `stories/${d.slug}/${name}.${picture ? "webp" : fileExtension(file.name)}`;
         uploads.push({ key, data, type: picture ? "image/webp" : file.mime });
-        media.push({ ...item, file: key });
+        const { width, copies } = picture ? await smallerCopies(data) : { width: 0, copies: [] };
+        const sizes: PictureSize[] = copies.map((copy) => {
+          const small = `stories/${d.slug}/${name}-${copy.width}.webp`;
+          uploads.push({ key: small, data: copy.data, type: "image/webp" });
+          return { file: small, width: copy.width };
+        });
+        media.push({ ...item, file: key, ...(sizes.length && { sizes: [...sizes, { file: key, width }] }) });
       }
       sections.push({ ...section, media });
     }

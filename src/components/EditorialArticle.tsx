@@ -15,12 +15,13 @@ import {
   type Media,
 } from "@/lib/editorial";
 import { getRelease, releaseDestination } from "@/lib/releases";
+import type { PictureSize } from "@/lib/site-stories";
 import { studioVideo, videoFolder } from "@/lib/video";
 import VideoPlayer, { type VideoSource } from "./VideoPlayer";
 import s from "./editorial-article.module.css";
 
 /** `src` ships with the site. `file` is in public media storage, which has two full copies. */
-type PublishedMedia = Media & { src?: string; file?: string };
+type PublishedMedia = Media & { src?: string; file?: string; sizes?: PictureSize[] };
 const mediaAddresses = [process.env.NEXT_PUBLIC_MEDIA_PRIMARY_URL, process.env.NEXT_PUBLIC_MEDIA_BACKUP_URL].filter((url): url is string => Boolean(url));
 
 function videoSources(asset: PublishedMedia, article: PublishedArticle): VideoSource[] {
@@ -105,6 +106,10 @@ function pictureAddress(asset: PublishedMedia, article: PublishedArticle, files?
   );
 }
 
+/** Lets each device pick the smallest copy that still looks sharp. `shown` says how wide the picture is on screen. */
+const pictureSizes = (asset: PublishedMedia, shown: string) =>
+  asset.sizes?.length ? { srcSet: asset.sizes.map(({ file, width }) => `${mediaAddresses[0]}/${file} ${width}w`).join(", "), sizes: shown } : {};
+
 /** The picture on a listing card. The headline beside it says what the story is, so it has no words of its own. */
 function Lead({ asset, article, preview, files }: { asset: PublishedMedia; article: PublishedArticle; preview: boolean; files?: string }) {
   const info = mediaInfo(asset.id);
@@ -112,7 +117,23 @@ function Lead({ asset, article, preview, files }: { asset: PublishedMedia; artic
   if (preview && !files && (info.viewers || !info.src)) return <OperatorImage asset={{ id: asset.id, alt: "" }} />;
   const src = info.viewers ? videoSources(asset, article)[0]?.poster : pictureAddress(asset, article, files);
   // eslint-disable-next-line @next/next/no-img-element
-  return src ? <img src={src} alt="" loading="lazy" /> : null;
+  return src ? <img {...pictureSizes(asset, "(min-width: 720px) 352px, 100vw")} src={src} alt="" loading="lazy" /> : null;
+}
+
+/** Phones get a lighter copy, so a tap opens the full picture for reading small print. */
+function Picture({ asset, src }: { asset: PublishedMedia; src: string }) {
+  // A direct request preserves the user's session and the service's private cache policy.
+  const picture = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img loading="lazy" {...pictureSizes(asset, "(min-width: 1822px) 1312px, (min-width: 1200px) 72vw, (min-width: 641px) 100vw, 70vw")} src={src} alt={asset.alt} />
+  );
+  if (!asset.sizes?.length) return picture;
+  return (
+    <a href={src} target="_blank" rel="noopener" title="Open full size">
+      {picture}
+      <span className="sr-only"> (opens the full-size picture in a new tab)</span>
+    </a>
+  );
 }
 
 function Figure({ asset, article, preview, files }: {
@@ -152,9 +173,7 @@ function Figure({ asset, article, preview, files }: {
         preview && !info.src && !files ? (
           <OperatorImage asset={asset} />
         ) : (
-          // A direct request preserves the user's session and the service's private cache policy.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img loading="lazy" src={src} alt={asset.alt} />
+          <Picture asset={asset} src={src} />
         )
       ) : (
         <>

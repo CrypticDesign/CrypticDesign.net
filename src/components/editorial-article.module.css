@@ -8,7 +8,8 @@
 }
 
 .article {
-  width: min(100%, 46rem);
+  /* Fills phones, tablets and small laptops, then grows slowly on bigger screens. */
+  width: min(100%, clamp(70rem, 72vw, 82rem));
   margin-inline: auto;
   padding-block: 2rem 3rem;
 }
@@ -101,7 +102,7 @@
 }
 .article .summary {
   margin-top: 0.65rem;
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 0.8rem + 0.55cqi, 1.25rem);
 }
 .access {
   margin-top: 1rem;
@@ -112,13 +113,21 @@
   margin-top: 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
-  font-size: 1rem;
+  /* Text grows with the column, so lines stay easy to read at any width. */
+  font-size: clamp(1rem, 0.8rem + 0.55cqi, 1.25rem);
   line-height: 1.75;
   gap: 1rem;
 }
 
 .section > :first-child {
   margin-top: 0;
+}
+/* Pictures use the whole column. Words stop where lines would get hard to follow. */
+.section > :is(p, ul, blockquote) {
+  max-width: 62rem;
+}
+.section figure > a {
+  display: block;
 }
 .section ul {
   list-style: disc;
@@ -141,6 +150,19 @@
 .section :is(img, video) {
   object-fit: contain;
   max-height: 75vh;
+}
+/* Wide pictures always reach both edges. Very tall ones stop at a sensible height and stay on the left edge. */
+.section figure > a > img,
+.section figure > img {
+  max-height: 62rem;
+  object-position: left;
+}
+@media (max-height: 500px) {
+  /* A phone held sideways still shows a whole picture at once. */
+  .section figure > a > img,
+  .section figure > img {
+    max-height: 85vh;
+  }
 }
 .section audio {
   min-width: 0;
