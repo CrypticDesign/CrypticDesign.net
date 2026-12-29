@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import PortalIcon, { type EcosystemPortalIconName } from "@/components/EcosystemPortalIcon";
+import StudioStories, { NewestStory } from "@/components/StudioStories";
 import RootPageHero from "@/components/RootPageHero";
 import { AnalyticsLink } from "@/components/AnalyticsLink";
 import type { AccountAdmissionMode } from "@/lib/account-admission";
@@ -108,6 +109,7 @@ export default function PublicHome({ accountAdmissionMode }: { accountAdmissionM
             <Link href="/entertainment" className="button home-primary-cta">Explore What&apos;s Here</Link>
             <AnalyticsLink href="/community" className="button home-secondary-cta" analyticsEvent={{ name: ANALYTICS_EVENTS.COMMUNITY_OPEN, payload: { source: "home_hero" } }}>Enter Community</AnalyticsLink>
           </div>
+          <NewestStory className="public-home-v2__member-link" />
           <div className="public-home-v2__member-link">
             <span>Already a member?</span>
             <AnalyticsLink href="/account/sign-in" analyticsEvent={{ name: ANALYTICS_EVENTS.SIGN_IN_OPEN, payload: { source: "home_hero" } }}>Sign in to My Home <span aria-hidden="true">→</span></AnalyticsLink>
@@ -115,6 +117,8 @@ export default function PublicHome({ accountAdmissionMode }: { accountAdmissionM
       </RootPageHero>
 
       <div className="shell public-home-portal__stack public-home-v2__stack">
+        <StudioStories />
+
         <section className="public-home-portal__featured" data-section-accent="cyan" aria-labelledby="featured-experiences-title">
           <div className="public-home-v2__heading">
             <div><span className="kicker">Featured experiences</span><h2 id="featured-experiences-title">Enter something real.</h2><p>Start with the worlds, releases, and experiments currently defining Cryptic Design.</p></div>

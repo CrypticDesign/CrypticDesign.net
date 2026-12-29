@@ -84,6 +84,11 @@ export default async function ProductHome({
             <h1 className="display-title">{product.title}</h1>
             <p>{product.description}</p>
           </header>
+          {/* New stories come first, so visitors see what changed. */}
+          <div className="singularis-page__stories">
+            <EditorialPlacement destination="singularis.arcade"/>
+            <EditorialPlacement destination="singularis.communications"/>
+          </div>
           <section className="panel singularis-page__introduction">
             <span className="kicker">Universe introduction</span>
             <h2 className="section-title">A civilization in acceleration.</h2>
@@ -174,8 +179,6 @@ export default async function ProductHome({
             authenticated={experienceAuthorization?.authenticated ?? false}
           />
         )}
-        <EditorialPlacement destination="singularis.arcade"/>
-        <EditorialPlacement destination="singularis.communications"/>
         {transmissions.length > 0 && (
           <div className="shell singularis-page__releases">
             <span className="kicker">From the Singularis universe</span>

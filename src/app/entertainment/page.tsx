@@ -4,6 +4,7 @@ import Link from "next/link";
 import RootPageHero from "@/components/RootPageHero";
 import { AnalyticsLink } from "@/components/AnalyticsLink";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
+import StudioStories from "@/components/StudioStories";
 import MediaCard from "@/components/MediaCard";
 import { entertainmentSelection, releaseAvailability } from "@/lib/entertainment-frontdoor";
 import { publicProducts } from "@/lib/products";
@@ -27,9 +28,10 @@ export default function EntertainmentHub() {
       <div className="signal-rail" /><span className="kicker">Enter Entertainment</span>
         <h1 id="entertainment-title" className="display-title">Enter the worlds, sound, and systems in motion.</h1>
         <p>Explore games, music, video, original worlds, releases, and experiments across one connected entertainment platform.</p>
-        <div className="hero-actions"><a href="#choose-a-mode" className="button">Explore Entertainment</a><a href="#public-releases" className="button secondary">Browse Releases</a></div>
+        <div className="hero-actions"><a href="#choose-a-mode" className="button">Explore Entertainment</a><Link href="/entertainment/stories" className="button secondary">Read Stories</Link><a href="#public-releases" className="button secondary">Browse Releases</a></div>
     </RootPageHero>
     <div className="shell page-stack">
+      <StudioStories accent="cyan" />
       {featured ? <section className="feature-split" data-section-accent="indigo" aria-labelledby="featured-release-title">
         <div className="feature-split__image"><Image src={releaseImage(featured)} alt="" fill sizes="(max-width:900px) 100vw, 60vw" /></div>
         <div className="feature-split__content !border-l-2 !border-[var(--section-accent)]"><span className="kicker">Featured / {featured.kind} / {releaseAvailability(featured)}</span>

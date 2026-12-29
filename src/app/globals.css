@@ -749,3 +749,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 @media(max-width:700px){.character-home-nav{grid-template-columns:repeat(5,minmax(112px,1fr));overflow-x:auto}.character-home-nav a{min-width:112px}.character-home-card-grid,.character-home-journey__summary,.character-settings-appearance{grid-template-columns:1fr}.character-home-journey{padding:22px 16px}.character-home-journey__summary>div+div{border-top:1px solid var(--line);border-left:0}.character-home-timeline li{grid-template-columns:1fr;gap:6px}.character-home-hero__actions{display:grid}.character-home-hero__actions .button{width:100%}}
 @media(max-width:640px){.character-forge .forge-steps{overflow-x:auto}.character-forge .forge-steps button{flex:1 0 92px;min-width:92px;padding-inline:5px;font-size:9px}}
+
+/* Story listings sit inside this page's own column. */
+.singularis-page__stories{display:contents}.singularis-page__stories>section{width:100%;padding-block:0}

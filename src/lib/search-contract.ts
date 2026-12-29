@@ -1,4 +1,4 @@
-export const SEARCH_RESULT_CATEGORIES = ["release", "world", "article", "service"] as const;
+export const SEARCH_RESULT_CATEGORIES = ["release", "world", "article", "service", "story"] as const;
 
 export type SearchResultCategory = (typeof SEARCH_RESULT_CATEGORIES)[number];
 export type SearchResultAvailability = "available" | "preview";

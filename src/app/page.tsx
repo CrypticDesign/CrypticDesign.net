@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import MyHomeNavigation from "@/components/MyHomeNavigation";
 import MyHomeDashboard from "@/components/MyHomeDashboard";
+import StudioStories from "@/components/StudioStories";
 import EditorialPlacement from "@/components/EditorialPlacement";
 import PublicHome from "@/components/PublicHome";
 import { accountAdmissionMode } from "@/lib/account-admission";
@@ -30,6 +31,6 @@ export default async function HomePage() {
   // My Home shows section navigation only to people who have another page in it.
   const sections = authenticated && (masterControl || await hasCreatorAccess());
   return authenticated
-    ? <>{sections && <MyHomeNavigation creatorStudio={creatorStudioEnabled()} masterControl={masterControl} />}<MyHomeDashboard initialAuthenticated creatorAccess={await hasCreatorAccess()} /><EditorialPlacement destination="myhome"/></>
+    ? <>{sections && <MyHomeNavigation creatorStudio={creatorStudioEnabled()} masterControl={masterControl} />}<MyHomeDashboard initialAuthenticated creatorAccess={await hasCreatorAccess()} /><div className="shell py-8"><StudioStories /></div><EditorialPlacement destination="myhome"/></>
     : <PublicHome accountAdmissionMode={accountAdmissionMode()} />;
 }

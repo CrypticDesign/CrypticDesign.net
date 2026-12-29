@@ -13,6 +13,7 @@ function NavIcon({ icon }: { icon: EntertainmentNavIcon }) {
   if (icon === "arcade") return <svg viewBox="0 0 32 32" aria-hidden><path d="M9 11h14l5 12-3 3-6-5h-6l-6 5-3-3 5-12Z"/><path d="M10 16h6M13 13v6M22 15v.1M25 18v.1"/></svg>;
   if (icon === "music") return <svg viewBox="0 0 32 32" aria-hidden><path d="M12 24V9l14-3v15M12 13l14-3"/><circle cx="8.5" cy="24.5" r="3.5"/><circle cx="22.5" cy="21.5" r="3.5"/></svg>;
   if (icon === "video") return <svg viewBox="0 0 32 32" aria-hidden><rect x="4" y="8" width="20" height="16" rx="1"/><path d="m13 13 6 3-6 3v-6ZM24 13l5-3v12l-5-3"/></svg>;
+  if (icon === "stories") return <svg viewBox="0 0 32 32" aria-hidden><path d="M7 4h14l5 5v19H7V4Z"/><path d="M21 4v5h5M11 14h11M11 18h11M11 22h7"/></svg>;
   return <svg viewBox="0 0 32 32" aria-hidden><path d="M16 3v26M3 16h26M7 7l18 18M25 7 7 25"/><circle cx="16" cy="16" r="6"/></svg>;
 }
 
@@ -45,7 +46,7 @@ export default function EntertainmentNavigation() {
   useEffect(() => {
     const open = routeDestination === "arcade";
     setArcadeMenuOpen(open);
-    setOpenDestination(routeDestination === "overview" ? null : routeDestination);
+    setOpenDestination(routeDestination === "overview" || routeDestination === "stories" ? null : routeDestination);
     window.dispatchEvent(new CustomEvent("cryptic:arcade-drawer", { detail: { open } }));
   }, [routeDestination]);
 

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import SearchExperience from "@/components/SearchExperience";
 import { publicSearchIndex } from "@/lib/public-search-index";
+import { siteStories } from "@/lib/site-stories";
 import { socialMetadata } from "@/lib/social-metadata";
 
-const description = "Search Cryptic Design's approved local public index of releases, worlds, articles, and professional services.";
+const description = "Search Cryptic Design's approved local public index of stories, releases, worlds, articles, and professional services.";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
   ...socialMetadata({ title: "Search | Cryptic Design", description, url: "/search", image: "/share/search.png" }),
 };
 
-export default function SearchPage() {
-  const records = publicSearchIndex();
+export default async function SearchPage() {
+  const records = publicSearchIndex(await siteStories());
 
   return (
     <main className="shell page-stack py-12 sm:py-16">
