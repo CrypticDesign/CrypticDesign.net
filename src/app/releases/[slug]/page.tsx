@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import ReleaseCard from "@/components/ReleaseCard";
+import StudioStories from "@/components/StudioStories";
 import EditorialArticle from "@/components/EditorialArticle";
 import { delivery } from "@/lib/editorial-server";
 import { articlePath, leadMedia, mediaInfo } from "@/lib/editorial";
@@ -59,7 +60,7 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
     const [local]=await delivery(null,slug);
     const article=local??await siteStory(slug);
     if(!article) notFound();
-    return <main className="shell page-stack"><EditorialArticle article={article} detail/></main>;
+    return <main className="shell page-stack"><EditorialArticle article={article} detail/><StudioStories title="More stories" except={article.slug} accent="cyan"/></main>;
   }
 
   const cookieStore = await cookies();

@@ -504,11 +504,12 @@ export default function Workspace({ csrfToken, login, siteOrigin, creatorStudio,
         },
         body: body ? JSON.stringify(body) : undefined,
       });
-      if (response.status === 401 || response.status === 403) {
+      const data = await response.json().catch(() => ({}));
+      // A missing permission refuses one tool. Only an ended session closes the workspace.
+      if (response.status === 401 || (response.status === 403 && !/permission/i.test(data.error ?? ""))) {
         lock();
         throw new Error("Sign in and verify your operator access to continue.");
       }
-      const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Operator service unavailable. Try again.");
       if (data.expiresAt) setExpires(data.expiresAt);
       return data as T;

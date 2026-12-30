@@ -7,6 +7,7 @@ const canonicalDestinations = [
   "/entertainment/arcade",
   "/audio",
   "/entertainment/video",
+  "/entertainment/stories",
 ];
 
 test("Entertainment navigation exposes only scalable media destinations", () => {
@@ -29,9 +30,11 @@ test("active matching includes nested routes without activating the hub", () => 
 });
 
 test("overview remains visibly active on contextual public routes", () => {
-  for (const pathname of ["/products", "/releases/example"]) {
+  for (const pathname of ["/products", "/releases/visual-study-01"]) {
     assert.equal(isEntertainmentDestinationActive(pathname, "/entertainment"), true, pathname);
   }
+  assert.equal(isEntertainmentDestinationActive("/releases/example", "/entertainment/stories"), true, "a studio story");
+  assert.equal(isEntertainmentDestinationActive("/entertainment/stories", "/entertainment"), false);
   assert.equal(isEntertainmentDestinationActive("/releases/example", "/entertainment/arcade"), false);
 });
 
@@ -43,6 +46,7 @@ test("every shared Entertainment route has exactly one visibly active destinatio
     "/entertainment/creative-labs",
     "/entertainment/listening-rooms",
     "/entertainment/store",
+    "/entertainment/stories",
     "/entertainment/virtual-rooms",
     "/entertainment/visual-studies",
     "/audio",

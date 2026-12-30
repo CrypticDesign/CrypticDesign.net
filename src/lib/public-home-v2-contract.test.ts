@@ -14,9 +14,10 @@ function assertOrder(source: string, values: readonly string[]) {
   }
 }
 
-test("signed-out Home preserves the required nine-stage semantic journey", () => {
+test("signed-out Home opens with the newest stories, then the nine-stage journey", () => {
   assertOrder(home, [
     "An independent entertainment universe",
+    "<StudioStories />",
     "Featured experiences",
     "Choose a signal.",
     "This isn&apos;t just something to watch.",

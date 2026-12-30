@@ -5,6 +5,9 @@
 .professional-navigation { --section-accent-text: #C77DFF; }
 .professional-navigation__bar,
 .account-section-navigation__bar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* Play has five pages. Its open row still spans the whole bar. */
+#entertainment-category-drawer .entertainment-navigation__bar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#entertainment-category-drawer .entertainment-navigation__desktop .entertainment-navigation__item-options { width: 500%; }
 .my-home-navigation { --section-accent: var(--cry-accent-blue); border-bottom-color: var(--section-accent); }
 /* My Home, Creator Studio and Master Control share the Home button's blue, from the section navigation down. */
 .my-home, [data-editorial="myhome"] {

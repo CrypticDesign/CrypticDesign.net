@@ -61,14 +61,16 @@ async function send(
     method, headers: { "Accept-Encoding": "identity", ...headers }, body: body as BodyInit | undefined, cache: "no-store", signal: AbortSignal.timeout(timeout),
   });
 }
-async function must(work: () => Promise<Response>, tries = 3): Promise<Response> {
+/** Storage services ask callers to wait and try again when they are busy. */
+const pause = (attempt: number) => new Promise((done) => setTimeout(done, 400 * 2 ** (attempt - 1)));
+async function must(work: () => Promise<Response>, tries = 5): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     const response = await work().catch(() => null);
     if (response?.ok) return response;
     await response?.body?.cancel();
     if (attempt >= tries || (response && response.status < 500 && ![408, 429].includes(response.status)))
       throw Error("Storage refused the request" + (response ? " (" + response.status + ")" : ""));
-    await new Promise((done) => setTimeout(done, attempt * 400));
+    await pause(attempt);
   }
 }
 
@@ -129,7 +131,12 @@ export async function putObject(
       throw error;
     }
   }
-  if ((await headObject(store, bucket, key, 30_000)) !== source.size) throw Error("The stored file is incomplete");
+  for (let attempt = 1; ; attempt++) {
+    const size = await headObject(store, bucket, key, 30_000).catch((error: Error) => error);
+    if (size === source.size) return;
+    if (attempt >= 5) throw size instanceof Error ? size : Error("The stored file is incomplete");
+    await pause(attempt);
+  }
 }
 
 export async function listObjects(store: ObjectStore, bucket: string, prefix = "", limit = Infinity, timeout = 30_000) {

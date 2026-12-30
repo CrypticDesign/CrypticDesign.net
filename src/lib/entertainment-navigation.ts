@@ -1,7 +1,7 @@
 import { getRelease } from "./releases.ts";
 
-export type EntertainmentNavIcon = "all" | "arcade" | "music" | "video";
-export type EntertainmentDestination = "overview" | "arcade" | "music" | "video";
+export type EntertainmentNavIcon = "all" | "arcade" | "music" | "video" | "stories";
+export type EntertainmentDestination = "overview" | "arcade" | "music" | "video" | "stories";
 
 export type EntertainmentNavItem = {
   href: string;
@@ -16,6 +16,7 @@ export const ENTERTAINMENT_NAV_ITEMS: readonly EntertainmentNavItem[] = [
   { href: "/entertainment/arcade", label: "Arcade", description: "Games & interactive worlds", icon: "arcade", theme: "cyan" },
   { href: "/audio", label: "Music", description: "Sound & signal", icon: "music", theme: "cyan" },
   { href: "/entertainment/video", label: "Video", description: "Watch & listen", icon: "video", theme: "cyan" },
+  { href: "/entertainment/stories", label: "Stories", description: "Dev logs & diaries", icon: "stories", theme: "cyan" },
 ] as const;
 
 export const ARCADE_CATEGORIES = [
@@ -106,7 +107,11 @@ export function entertainmentDestinationForPath(pathname: string): Entertainment
     || pathname.startsWith("/entertainment/video/")
   ) return "video";
 
+  if (pathname === "/entertainment/stories") return "stories";
+
   const release = releaseFromPath(pathname);
+  // Studio stories share the /releases/ address. Any name that is not a catalog release is a story.
+  if (!release && /^\/releases\/[^/]+\/?$/.test(pathname)) return "stories";
   if (release?.kind === "game") return "arcade";
   if (release?.kind === "audio") return "music";
   if (release?.kind === "video") return "video";
@@ -129,5 +134,6 @@ export function isEntertainmentDestinationActive(pathname: string, href: string)
   if (href === "/entertainment/arcade") return destination === "arcade";
   if (href === "/audio") return destination === "music";
   if (href === "/entertainment/video") return destination === "video";
+  if (href === "/entertainment/stories") return destination === "stories";
   return pathname === href || pathname.startsWith(`${href}/`);
 }

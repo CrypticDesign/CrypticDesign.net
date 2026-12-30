@@ -14,6 +14,7 @@ const CATEGORY_LABELS = {
   world: "World",
   article: "Article",
   service: "Service",
+  story: "Story",
 } as const;
 
 export default function SearchExperience({
@@ -53,7 +54,7 @@ export default function SearchExperience({
           <span className="kicker">Local public index</span>
           <h2 id="search-tool-title" className="text-2xl font-semibold text-white">Find approved public work</h2>
           <p id="search-scope-note" className="max-w-3xl text-[var(--muted)]">
-            This searches a local index of public releases, worlds, articles, and services. It does not query accounts,
+            This searches a local index of public stories, releases, worlds, articles, and services. It does not query accounts,
             private content, membership, roles, entitlements, history, or remote search services.
           </p>
         </div>
@@ -87,7 +88,7 @@ export default function SearchExperience({
 
         {resolution.state === "empty" ? (
           <div className="panel grid gap-3 p-5 sm:grid-cols-2 sm:p-6">
-            <div><span className="kicker">Included</span><p className="mt-2 text-white">Public releases, worlds, studio articles, and professional services.</p></div>
+            <div><span className="kicker">Included</span><p className="mt-2 text-white">Public stories, releases, worlds, studio articles, and professional services.</p></div>
             <div><span className="kicker">Deferred</span><p className="mt-2 text-[var(--muted)]">Remote indexing, private results, personalization, saved history, and entitlement-aware retrieval.</p></div>
           </div>
         ) : null}

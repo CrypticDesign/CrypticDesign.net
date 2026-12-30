@@ -75,6 +75,8 @@ export async function saveMedia(
     places.map((p) => putObject(p.store, p.buckets[shelf], key, source, { type, progress, ...(shelf === "public" && { cache }) })),
   );
   const missed = saved.filter((r) => r.status === "rejected");
+  // The operator sees one plain message. The reason goes to the log, without any key or address.
+  saved.forEach((r, i) => r.status === "rejected" && console.error(`Media ${places[i].side} store did not save a file:`, r.reason instanceof Error ? r.reason.message : "unknown"));
   if (missed.length > (both ? 0 : 1)) throw (missed[0] as PromiseRejectedResult).reason;
 }
 export const mediaSize = (shelf: Shelf, key: string) => firstWith((p) => headObject(p.store, p.buckets[shelf], key));

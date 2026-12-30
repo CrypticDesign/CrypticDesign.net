@@ -46,8 +46,8 @@ try {
   };
   assert.equal(await exportStory({ document, revision: 1, publishedAt: new Date().toISOString() }, async () => null), null);
   const shown = async (yes) => {
-    const [story, community, map] = await Promise.all([get(page), get("/community"), get("/sitemap.xml")]);
-    return story.status === (yes ? 200 : 404) && community.body.includes("Live test story") === yes && map.body.includes(page) === yes;
+    const [story, community, map, ...lists] = await Promise.all([page, "/community", "/sitemap.xml", "/", "/entertainment", "/entertainment/stories", "/search?q=live"].map(get));
+    return lists.every((list) => list.body.includes("Live test story") === yes) && story.status === (yes ? 200 : 404) && community.body.includes("Live test story") === yes && map.body.includes(page) === yes;
   };
   await until("New story appears", () => shown(true));
   assert.ok(!(await get(page)).body.includes("secret line"));

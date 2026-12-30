@@ -15,6 +15,8 @@ const sha = (v) => createHash("sha256").update(v).digest("hex");
 export async function startStore({ folder, port = 0, keyId, secret, region = "auto", publicBuckets = ["public"] }) {
   await mkdir(folder, { recursive: true });
   const requests = [];
+  // Names of the next requests to turn away as busy, such as "HEAD".
+  const busy = [];
   const uploads = new Map();
   // One flat, safe file name per object, with its headers beside it.
   const place = (bucket, key) => path.join(folder, enc(bucket), createHash("sha1").update(key).digest("hex"));
@@ -59,6 +61,7 @@ export async function startStore({ folder, port = 0, keyId, secret, region = "au
       if (req.method === "OPTIONS") return send(204, "", { "access-control-allow-methods": "GET, HEAD, PUT", "access-control-allow-headers": "range, content-type" });
       const open = ["GET", "HEAD"].includes(req.method) && key && publicBuckets.includes(bucket) && !q.has("X-Amz-Signature");
       if (!open && !authorized(req, url)) return send(403, "<Error><Code>SignatureDoesNotMatch</Code></Error>");
+      if (busy[0] === req.method) { busy.shift(); req.resume(); return send(503, "<Error><Code>SlowDown</Code></Error>"); }
       const file = place(bucket, key);
       if (req.method === "GET" && !key) {
         const all = [];
@@ -138,7 +141,7 @@ export async function startStore({ folder, port = 0, keyId, secret, region = "au
   port = server.address().port;
   const stop = () => new Promise((done) => { server.close(done); server.closeAllConnections(); });
   const endpoint = "http://127.0.0.1:" + port;
-  return { endpoint, region, keyId, secret, requests, stop, start: () => listen(port) };
+  return { endpoint, region, keyId, secret, requests, busy, stop, start: () => listen(port) };
 }
 
 /** Settings for two independent test stores, in the names the app reads. */
