@@ -82,6 +82,15 @@ test("files get two copies, and one store can fail without losing access", () =>
     await b.start();
   }));
 
+test("a busy store is asked again, for the upload and for the check that it arrived", () =>
+  stores(async (a, b) => {
+    a.busy.push("PUT", "PUT", "HEAD");
+    b.busy.push("HEAD", "HEAD", "HEAD");
+    await saveMedia("public", "stories/x/busy.txt", bytesSource(Buffer.from("kept")), "text/plain", { both: true });
+    assert.deepEqual([a.busy, b.busy], [[], []]);
+    assert.deepEqual((await compareStores())!.stores.map((s) => s.files), [1, 1]);
+  }));
+
 test("a large file is sent in checked pieces and comes back whole", () =>
   stores(async () => {
     const big = Buffer.alloc(70 * 1024 * 1024, "halcyon ");
